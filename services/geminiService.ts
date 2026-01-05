@@ -77,10 +77,11 @@ const extractFramesFromVideo = (
 
 export const analyzeVideo = async (
   videoFile: File,
+  apiKey: string,
   onProgress: (message: string) => void
 ): Promise<AnalysisResult> => {
-  // Khởi tạo instance mới mỗi lần gọi để đảm bảo sử dụng API key cập nhật nhất
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Khởi tạo instance mới với API Key được người dùng cung cấp từ giao diện
+  const ai = new GoogleGenAI({ apiKey: apiKey });
 
   onProgress('Đang chuẩn bị dữ liệu hình ảnh...');
   
@@ -143,7 +144,6 @@ YÊU CẦU NỘI DUNG:
         config: {
             responseMimeType: "application/json",
             responseSchema: schema,
-            // Sử dụng ngân sách suy luận lớn nhất để đảm bảo tính logic và ngôn ngữ chuẩn xác
             thinkingConfig: { thinkingBudget: 32768 }
         }
     });
@@ -153,6 +153,6 @@ YÊU CẦU NỘI DUNG:
 
   } catch (e: unknown) {
       console.error(e);
-      throw new Error("Hệ thống AI bận hoặc gặp lỗi khi xử lý. Vui lòng thử lại sau vài giây.");
+      throw new Error("Hệ thống AI bận hoặc API Key không hợp lệ. Vui lòng kiểm tra lại mã API của bạn.");
   }
 };
