@@ -1,0 +1,6 @@
+
+{
+  "name": "AI VIDEO",
+  "description": "Hệ thống phân tích điện ảnh chuyên sâu sử dụng Gemini 3 Pro để bóc tách kịch bản, kỹ thuật quay phim và storyboard chi tiết.",
+  "requestFramePermissions": []
+}
